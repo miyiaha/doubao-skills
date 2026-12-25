@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * verify_formulas.mjs — 采购管理多维表格 skill「公式可执行校验」（v3.3.0 整改 A+B+E 更新）
+ * verify_formulas.mjs — 采购管理多维表格 skill「公式可执行校验」（v3.3.1 整改 A+B+E 更新）
  *
  * 目的：把 50+ 公式中最关键的公式抽成可复算的确定性测试，杜绝
  *   core-tables.md/advanced-procurement.md 与 formulas.md 口径漂移（同公式两处写法不一致），
@@ -152,7 +152,7 @@ docCheck("platform 对照表已更名并补 C 级", pl, "IF(B2>=60,\"C\",\"D\")"
 docCheck("formulas 达成率评价 >1", fa, "IF(谈判达成率 > 1");
 docCheck("table 达成率评价 >1", tt, "IF(谈判达成率>1");
 // 版本与校验脚本自身
-docCheck("SKILL.md 版本为 v3.3.0", sk, "version: 3.3.0");
+docCheck("SKILL.md 版本为 v3.3.1", sk, "version: 3.3.1");
 docCheck("SKILL.md 含公式校验章节", sk, "## 公式校验");
 // ── 汇总 ───────────────────────────────────────────────────────
 console.log(`\n${"-".repeat(60)}`);

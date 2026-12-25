@@ -319,3 +319,12 @@ A：先用基准数据设定 KPI 目标（如准时交付率目标≥95%），�
 | 想限制某些字段不可编辑 | 目前飞书不支持字段级权限，建议：①用视图隐藏敏感字段；②用自动化锁定 |
 | 外部人员需要查看 | 使用"分享链接"功能，设置密码和有效期 |
 ---
+
+## v3.3.1 复测排错条目
+
+| 现象 | 成因 | 处理 |
+|---|---|---|
+| 提醒配置报 800004006 | ReminderTrigger DAY offset 超出 -7..7 | 7 天内 DAY、8-28 天 WEEK、60 天 MONTH -2 |
+| 定时自动化永不触发 | 用公式字段做筛选条件，公式字段不能作工作流筛选 | 改用单选/状态字段筛选，或 ReminderTrigger |
+| 消息正文显示 {{字段名}} | 占位符不解析 | 改用 ref 引用 `{"value_type":"ref","value":"$.trigger_1.<字段ID>"}` |
+| 含 IF 公式设百分比格式被拒 | Number formatting requires a numeric formula result | 字段不设格式，看板 KPI 用 percentage_rounded |
