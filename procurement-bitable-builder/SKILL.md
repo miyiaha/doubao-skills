@@ -1,5 +1,5 @@
 ---
-version: 3.4.0
+version: 3.4.1
 name: procurement-bitable-builder
 label: 采购管理多维表格搭建
 author: liucaiwei
@@ -143,4 +143,4 @@ bash scripts/test.sh
 
 ## 版本
 
-当前版本 v3.4.0（基准可信度、商业化包装与实测包）。历史版本见 [CHANGELOG.md](CHANGELOG.md)。
+当前版本 v3.4.1（基准可信度、商业化包装与实测包）。历史版本见 [CHANGELOG.md](CHANGELOG.md)。
