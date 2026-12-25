@@ -89,12 +89,16 @@ const routes = [
 ];
 for (const [scene, file] of routes) check(`路由 ${scene} -> ${file}`, skill.includes(file));
 check("合同文本不适用已声明", skill.includes("不用于起草合同文本") || skill.includes("起草合同文本"));
-check("版本为 3.2.0", skill.includes("version: 3.2.0"));
+check("版本为 3.3.0", skill.includes("version: 3.3.0"));
 const bench = read("references/packs/analytics-benchmarks.md");
 check("基准含可信度分级", bench.includes("基准可信度分级") && bench.includes("C 级经验参考"));
 check("基准无世界级表述", !bench.includes("世界级"));
 check("产品说明含交付边界", read("PRODUCT.md").includes("交付边界"));
 check("许可证含使用范围", read("LICENSE.md").includes("未经作者书面许可"));
+check("比率口径为 0-1", read("references/formulas.md").includes("比率类字段一律存 **0-1 小数**"));
+check("提醒平台上限已写明", read("references/formulas.md").includes("DAY 偏移只支持 -7 到 +7"));
+check("降本目标字段存在", core.includes("年度降本目标（元）"));
+check("供应商采购负责人存在", core.includes("采购负责人"));
 check("实测清单含基础版验收", read("validation/feishu-validation.md").includes("基础版验收"));
 
 console.log(`结构与路由检查：通过 ${pass} / 失败 ${fail}`);
