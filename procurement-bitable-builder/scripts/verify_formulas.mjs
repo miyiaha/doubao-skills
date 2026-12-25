@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
- * verify_formulas.mjs — 采购管理多维表格 skill「公式可执行校验」（v2.1.2 新增）
+ * verify_formulas.mjs — 采购管理多维表格 skill「公式可执行校验」（v3.0.0 阶段1–4 更新）
  *
  * 目的：把 50+ 公式中最关键的公式抽成可复算的确定性测试，杜绝
- *   table-templates.md 与 formulas-automations.md 双份漂移（同公式两处写法不一致），
+ *   core-tables.md/advanced-procurement.md 与 formulas.md 口径漂移（同公式两处写法不一致），
  *   并守住 5 处历史缺陷（v2.1.2 修复项）不回归。
  *
  * 组成：
- *   1) 基线复算：与 quality-checklist.md 中的预期基准值逐项核对（82.5 / 86 / 111.8 / 16.67…）
+ *   1) 基线复算：与 quality-troubleshooting.md 中的预期基准值逐项核对（82.5 / 86 / 111.8 / 16.67…）
  *   2) 边界测试：除零保护、MAX 钳制、负值、档位边界（正好命中阈值）等
  *   3) 跨文档一致性：读取本技能 md 文档，断言两文件公式口径一致、前置字段已定义
  *
@@ -73,8 +73,8 @@ function check(name, actual, expected, tol = 1e-6) {
   else { fail++; fails.push(`  ✗ ${name}：期望 ${expected}，实际 ${actual}`); }
 }
 function section(title) { console.log(`\n【${title}】`); }
-// ── 1. 基线复算（与 quality-checklist.md 基准值一致）─────────────
-section("1. 基线复算（对齐 quality-checklist 基准值）");
+// ── 1. 基线复算（与 quality-troubleshooting.md 基准值一致）─────────────
+section("1. 基线复算（对齐 quality-troubleshooting 基准值）");
 check("加权总分（90/80/70/85）", F.weightedTotal(90, 80, 70, 85), 82.5);
 check("基础预测（100/80/60）", F.baseForecast(100, 80, 60), 86);
 check("季节调整（86*1.3）", 86 * 1.3, 111.8);
@@ -126,17 +126,17 @@ check("卡拉杰克（高支出+低风险→杠杆型）", F.kraljic(600000, 500
 check("卡拉杰克（低支出+高风险→瓶颈型）", F.kraljic(400000, 500000, "高"), "瓶颈型");
 check("卡拉杰克（低支出+低风险→常规型）", F.kraljic(400000, 500000, "低"), "常规型");
 check("卡拉杰克（支出=阈值+高风险→战略型，边界）", F.kraljic(500000, 500000, "高"), "战略型");
-// ── 6. 跨文档一致性（table-templates ↔ formulas-automations）───
+// ── 6. 跨文档一致性（core/advanced ↔ formulas）───
 section("6. 跨文档一致性（防止双份漂移）");
-const tt = read("table-templates.md");
-const fa = read("formulas-automations.md");
-const pl = read("platform-comparison.md");
+const tt = read("core-tables.md") + "\n" + read("packs/advanced-procurement.md");
+const fa = read("formulas.md");
+const pl = read("packs/platform-migration.md");
 const sk = read("../SKILL.md");
 function docCheck(name, doc, substr) {
   check(`[文档] ${name}`, doc.includes(substr), true);
 }
 // 修复①⑤：预测偏差率除零保护 + 准确率 MAX 钳制，两文件一致
-docCheck("table 预测偏差率含除零保护", tt, "IF(实际需求量 > 0");
+docCheck("core 预测偏差率引用公式库 1.9", tt, "见 formulas.md 1.9");
 docCheck("formulas 预测偏差率含除零保护", fa, "IF(实际需求量 > 0");
 docCheck("table 预测准确率含 MAX 钳制", tt, "MAX(0, 100 - 预测偏差率)");
 docCheck("formulas 预测准确率含 MAX 钳制", fa, "MAX(0, 100 - 预测偏差率)");
@@ -152,8 +152,8 @@ docCheck("platform 对照表已更名并补 C 级", pl, "IF(B2>=60,\"C\",\"D\")"
 docCheck("formulas 达成率评价 >100", fa, "IF(谈判达成率 > 100");
 docCheck("table 达成率评价 >100", tt, "IF(谈判达成率>100");
 // 版本与校验脚本自身
-docCheck("SKILL.md 版本为 v2.1.2", sk, "version: 2.1.2");
-docCheck("SKILL.md 含公式校验脚本章节", sk, "公式校验脚本");
+docCheck("SKILL.md 版本为 v3.0.0", sk, "version: 3.0.0");
+docCheck("SKILL.md 含公式校验章节", sk, "## 公式校验");
 // ── 汇总 ───────────────────────────────────────────────────────
 console.log(`\n${"-".repeat(60)}`);
 console.log(`结果：通过 ${pass} / 失败 ${fail}`);
