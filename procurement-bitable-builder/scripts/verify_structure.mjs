@@ -89,7 +89,7 @@ const routes = [
 ];
 for (const [scene, file] of routes) check(`路由 ${scene} -> ${file}`, skill.includes(file));
 check("合同文本不适用已声明", skill.includes("不用于起草合同文本") || skill.includes("起草合同文本"));
-check("版本为 3.3.0", skill.includes("version: 3.3.0"));
+check("版本为 3.3.1", skill.includes("version: 3.3.1"));
 const bench = read("references/packs/analytics-benchmarks.md");
 check("基准含可信度分级", bench.includes("基准可信度分级") && bench.includes("C 级经验参考"));
 check("基准无世界级表述", !bench.includes("世界级"));
