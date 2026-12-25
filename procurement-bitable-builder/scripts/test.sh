@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# test.sh — 采购多维表格 skill 一键校验（v3.1.0 整改 A+B+E）
+# test.sh — 采购多维表格 skill 一键校验（v3.2.0 整改 A+B+E）
 # 用法：bash scripts/test.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."

@@ -15,7 +15,8 @@ function check(name, ok) {
 
 // 核心文件与可选包存在
 for (const p of [
-  "SKILL.md", "README.md", "CHANGELOG.md",
+  "SKILL.md", "README.md", "CHANGELOG.md", "PRODUCT.md", "LICENSE.md",
+  "validation/feishu-validation.md",
   "references/core-tables.md", "references/formulas.md",
   "references/automations-agents.md", "references/dashboards.md",
   "references/data-migration.md", "references/quality-troubleshooting.md",
@@ -88,7 +89,13 @@ const routes = [
 ];
 for (const [scene, file] of routes) check(`路由 ${scene} -> ${file}`, skill.includes(file));
 check("合同文本不适用已声明", skill.includes("不用于起草合同文本") || skill.includes("起草合同文本"));
-check("版本为 3.1.0", skill.includes("version: 3.1.0"));
+check("版本为 3.2.0", skill.includes("version: 3.2.0"));
+const bench = read("references/packs/analytics-benchmarks.md");
+check("基准含可信度分级", bench.includes("基准可信度分级") && bench.includes("C 级经验参考"));
+check("基准无世界级表述", !bench.includes("世界级"));
+check("产品说明含交付边界", read("PRODUCT.md").includes("交付边界"));
+check("许可证含使用范围", read("LICENSE.md").includes("未经作者书面许可"));
+check("实测清单含基础版验收", read("validation/feishu-validation.md").includes("基础版验收"));
 
 console.log(`结构与路由检查：通过 ${pass} / 失败 ${fail}`);
 if (fail) {
