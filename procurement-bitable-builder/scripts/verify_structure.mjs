@@ -16,7 +16,8 @@ function check(name, ok) {
 // 核心文件与可选包存在
 for (const p of [
   "SKILL.md", "README.md", "CHANGELOG.md", "PRODUCT.md", "LICENSE.md",
-  "validation/feishu-validation.md",
+  "validation/feishu-validation.md", "validation/pilot-kit.md",
+  "references/permissions-security.md",
   "references/core-tables.md", "references/formulas.md",
   "references/automations-agents.md", "references/dashboards.md",
   "references/data-migration.md", "references/quality-troubleshooting.md",
@@ -89,7 +90,7 @@ const routes = [
 ];
 for (const [scene, file] of routes) check(`路由 ${scene} -> ${file}`, skill.includes(file));
 check("合同文本不适用已声明", skill.includes("不用于起草合同文本") || skill.includes("起草合同文本"));
-check("版本为 3.3.1", skill.includes("version: 3.3.1"));
+check("版本为 3.4.0", skill.includes("version: 3.4.0"));
 const bench = read("references/packs/analytics-benchmarks.md");
 check("基准含可信度分级", bench.includes("基准可信度分级") && bench.includes("C 级经验参考"));
 check("基准无世界级表述", !bench.includes("世界级"));
