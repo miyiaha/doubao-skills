@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * verify_formulas.mjs — 采购管理多维表格 skill「公式可执行校验」（v3.0.0 阶段1–4 更新）
+ * verify_formulas.mjs — 采购管理多维表格 skill「公式可执行校验」（v3.1.0 整改 A+B+E 更新）
  *
  * 目的：把 50+ 公式中最关键的公式抽成可复算的确定性测试，杜绝
  *   core-tables.md/advanced-procurement.md 与 formulas.md 口径漂移（同公式两处写法不一致），
@@ -129,7 +129,7 @@ check("卡拉杰克（支出=阈值+高风险→战略型，边界）", F.kralji
 // ── 6. 跨文档一致性（core/advanced ↔ formulas）───
 section("6. 跨文档一致性（防止双份漂移）");
 const tt = read("core-tables.md") + "\n" + read("packs/advanced-procurement.md");
-const fa = read("formulas.md");
+const fa = read("formulas.md") + "\n" + read("packs/advanced-formulas.md");
 const pl = read("packs/platform-migration.md");
 const sk = read("../SKILL.md");
 function docCheck(name, doc, substr) {
@@ -152,7 +152,7 @@ docCheck("platform 对照表已更名并补 C 级", pl, "IF(B2>=60,\"C\",\"D\")"
 docCheck("formulas 达成率评价 >100", fa, "IF(谈判达成率 > 100");
 docCheck("table 达成率评价 >100", tt, "IF(谈判达成率>100");
 // 版本与校验脚本自身
-docCheck("SKILL.md 版本为 v3.0.0", sk, "version: 3.0.0");
+docCheck("SKILL.md 版本为 v3.1.0", sk, "version: 3.1.0");
 docCheck("SKILL.md 含公式校验章节", sk, "## 公式校验");
 // ── 汇总 ───────────────────────────────────────────────────────
 console.log(`\n${"-".repeat(60)}`);

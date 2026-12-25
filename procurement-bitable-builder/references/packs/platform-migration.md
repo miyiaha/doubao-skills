@@ -183,4 +183,4 @@
 2. **非飞书用户请先明确核心诉求**：是"要数据管理能力"还是"要自动化+智能体交互"。前者在 Airtable/Excel 可基本还原，后者必须外接工具或考虑购买飞书套餐。
 3. **动手前先做一次能力差距评估**：把本技能的 12 个自动化与 5 个智能体逐条对照第 4 节，标注"可原样/需重建/需外接/需放弃"，再决定迁移还是停留。
 4. **成本对比**：飞书（智能体/自动化付费）> Airtable（自动化付费）≈ Notion（自动化付费）> Excel（免费为主）。请结合团队规模与付费意愿选择。
-5. **迁移后务必验收**：参照 [quality-troubleshooting.md](../quality-troubleshooting.md) 与 [analytics-reporting.md](analytics-reporting.md) 对迁移结果做功能与价值双重验收。
+5. **迁移后务必验收**：参照 [quality-troubleshooting.md](../quality-troubleshooting.md) 与 [analytics-benchmarks.md](analytics-benchmarks.md) 对迁移结果做功能与价值双重验收。
