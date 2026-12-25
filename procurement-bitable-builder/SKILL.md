@@ -1,5 +1,5 @@
 ---
-version: 3.0.0
+version: 3.1.0
 name: procurement-bitable-builder
 label: 采购管理多维表格搭建
 author: liucaiwei
@@ -97,14 +97,16 @@ description: 为采购管理场景搭建飞书多维表格系统。先用 3 问�
 | Excel 迁移 | [data-migration.md](references/data-migration.md) | [core-tables.md](references/core-tables.md) |
 | 配公式 | [formulas.md](references/formulas.md) | [quality-troubleshooting.md](references/quality-troubleshooting.md) |
 | 配自动化/智能体/插件 | [automations-agents.md](references/automations-agents.md) | [formulas.md](references/formulas.md) |
-| 做仪表盘 | [dashboards.md](references/dashboards.md) | [packs/analytics-reporting.md](references/packs/analytics-reporting.md) |
+| 做仪表盘 | [dashboards.md](references/dashboards.md) | [packs/analytics-benchmarks.md](references/packs/analytics-benchmarks.md) |
 | 上线检查/排错 | [quality-troubleshooting.md](references/quality-troubleshooting.md) | [formulas.md](references/formulas.md) |
 | 化妆品 OEM 定制 | [packs/industry-cosmetics-oem.md](references/packs/industry-cosmetics-oem.md) | [core-tables.md](references/core-tables.md) |
 | 其他行业定制 | [packs/industry-other.md](references/packs/industry-other.md) | [core-tables.md](references/core-tables.md) |
-| 指标基准/报告/ROI | [packs/analytics-reporting.md](references/packs/analytics-reporting.md) | [dashboards.md](references/dashboards.md) |
+| 查指标基准/KPI 目标 | [packs/analytics-benchmarks.md](references/packs/analytics-benchmarks.md) | [dashboards.md](references/dashboards.md) |
+| 写采购报告 | [packs/analytics-reports.md](references/packs/analytics-reports.md) | [dashboards.md](references/dashboards.md) |
+| 价值自测/ROI | [packs/analytics-value.md](references/packs/analytics-value.md) | [packs/analytics-benchmarks.md](references/packs/analytics-benchmarks.md) |
 | 非飞书平台/迁移评估 | [packs/platform-migration.md](references/packs/platform-migration.md) | [data-migration.md](references/data-migration.md) |
 | 海外供应商/双语字段 | [packs/bilingual-fields.md](references/packs/bilingual-fields.md) | [core-tables.md](references/core-tables.md) |
-| SCMP/CPPM/高级采购/ESG/谈判/合规 | [packs/advanced-procurement.md](references/packs/advanced-procurement.md) | [core-tables.md](references/core-tables.md) |
+| SCMP/CPPM/高级采购/ESG/谈判/合规 | [packs/advanced-procurement.md](references/packs/advanced-procurement.md) | [packs/advanced-formulas.md](references/packs/advanced-formulas.md)、[core-tables.md](references/core-tables.md) |
 
 ## 硬约束
 
@@ -141,4 +143,4 @@ bash scripts/test.sh
 
 ## 版本
 
-当前版本 v3.0.0（阶段 1–4 重构完成）。历史版本见 [CHANGELOG.md](CHANGELOG.md)。
+当前版本 v3.1.0（字段层合并、拆包与回归测试整改）。历史版本见 [CHANGELOG.md](CHANGELOG.md)。

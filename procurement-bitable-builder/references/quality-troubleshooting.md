@@ -280,7 +280,7 @@ A：标准权重：质量35%/交付25%/服务20%/价格20%。化妆品OEM建议�
 **Q9：Should Cost 模型怎么用？**
 A：在谈判前，将供应商报价拆解为原材料+加工+包装+物流+管理+利润，与估算的 Should Cost 总价对比，偏差>10%就有议价空间。参考 [formulas.md](formulas.md) 第 1.13 节。
 **Q10：行业基准数据怎么用？**
-A：先用基准数据设定 KPI 目标（如准时交付率目标≥95%），然后在仪表盘中设置参考线，持续追踪实际值与基准的差距。参考 [analytics-reporting.md](packs/analytics-reporting.md)。
+A：先用基准数据设定 KPI 目标（如准时交付率目标≥95%），然后在仪表盘中设置参考线，持续追踪实际值与基准的差距。参考 [analytics-benchmarks.md](packs/analytics-benchmarks.md)。
 ---
 
 ## 错误处理与排错指南

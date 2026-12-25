@@ -1,6 +1,6 @@
 # 采购多维表格搭建 Skill
 
-版本：v3.0.0（阶段 1–4 重构完成） | 作者：liucaiwei
+版本：v3.1.0（字段层合并、拆包与回归测试整改） | 作者：liucaiwei
 
 ## 这是什么
 
@@ -31,7 +31,11 @@ procurement-bitable-builder/
 │   ├── quality-troubleshooting.md
 │   └── packs/
 │       ├── advanced-procurement.md
-│       ├── analytics-reporting.md
+│       ├── advanced-formulas.md
+│       ├── analytics-reporting.md（索引）
+│       ├── analytics-benchmarks.md
+│       ├── analytics-reports.md
+│       ├── analytics-value.md
 │       ├── bilingual-fields.md
 │       ├── industry-cosmetics-oem.md
 │       ├── industry-other.md
